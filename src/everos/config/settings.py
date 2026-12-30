@@ -375,6 +375,10 @@ class MultimodalSettings(BaseModel):
     invalid_reply_retries: int = Field(default=1, ge=0)
     """Extra attempts after an unusable reply. See
     :attr:`LLMSettings.invalid_reply_retries`."""
+    extra: dict[str, Any] = Field(default_factory=dict)
+    """Provider-specific request fields merged into every parsing call. See
+    :attr:`LLMSettings.extra`. A ``max_tokens`` here replaces the parser's own
+    per-call cap (8000 for one image), which thinking tokens count against."""
 
     # ``file://`` content-item support (read locally by EverOS, not everalgo).
     file_uri_allow_dirs: list[str] = []

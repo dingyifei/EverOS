@@ -113,6 +113,16 @@ def test_multimodal_section_reaches_the_factory() -> None:
     )
 
 
+def test_multimodal_extra_reaches_the_factory() -> None:
+    settings = _settings()
+    settings.multimodal.extra = {"reasoning_effort": "low", "max_tokens": 16000}
+
+    assert resolve_multimodal_config(settings).extra == {
+        "reasoning_effort": "low",
+        "max_tokens": 16000,
+    }
+
+
 def test_decider_mode_follows_the_section_that_supplies_the_model() -> None:
     """Format support is a property of the model, so it is inherited with it."""
     settings = _settings(response_format_mode="prompt_only")

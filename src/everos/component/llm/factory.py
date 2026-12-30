@@ -189,6 +189,7 @@ def resolve_multimodal_config(settings: Settings) -> LLMClientConfig:
         model=cfg.model,
         api_key=api_key,
         base_url=cfg.base_url,
+        extra=dict(cfg.extra),
         response_format_mode=cfg.response_format_mode,
         invalid_reply_retries=cfg.invalid_reply_retries,
     )
